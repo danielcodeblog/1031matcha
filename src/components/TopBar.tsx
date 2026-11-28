@@ -40,7 +40,7 @@ export function TopBar({
     <header className={headerClasses}>
       <div className="max-w-[1480px] mx-auto px-6 sm:px-10 h-24 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* Left Zone: Hamburger Button on Mobile / Desktop Left Nav */}
-        <div className="flex items-center">
+        <div className="flex items-center lg:justify-end">
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -52,7 +52,7 @@ export function TopBar({
 
           <nav
             aria-label="Primary Navigation Left"
-            className="hidden lg:flex items-center justify-end pr-4 xl:pr-10 gap-5 xl:gap-10 text-[12px] xl:text-[13px] font-medium tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white/95"
+            className="hidden lg:flex items-center justify-end pr-2 xl:pr-5 gap-4 xl:gap-6 text-[12px] xl:text-[13px] font-medium tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white/95"
           >
             {leftNavItems.map((item) => {
               const isActive = activePage === item.id;
@@ -99,10 +99,10 @@ export function TopBar({
         </a>
 
         {/* Right Zone: Remaining Two Nav Links + Order Matcha Button */}
-        <div className="flex items-center justify-end lg:justify-between pl-0 lg:pl-4 xl:pl-10 gap-4">
+        <div className="flex items-center justify-end lg:justify-between pl-0 lg:pl-2 xl:pl-5 gap-4">
           <nav
             aria-label="Primary Navigation Right"
-            className="hidden lg:flex items-center gap-5 xl:gap-10 text-[12px] xl:text-[13px] font-medium tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white/95"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-[12px] xl:text-[13px] font-medium tracking-[0.12em] xl:tracking-[0.14em] uppercase text-white/95"
           >
             {rightNavItems.map((item) => {
               const isActive = activePage === item.id;

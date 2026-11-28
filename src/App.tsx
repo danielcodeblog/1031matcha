@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { ScrollTrigger } from './lib/gsapSetup';
 import {
@@ -181,6 +181,9 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
     const handleLocationChange = () => {
       const productFromUrl = parseLocationToProduct(
         window.location.pathname,
@@ -193,7 +196,7 @@ export default function App() {
         setInspectedProduct(null);
         setActivePage(parseLocationToRoute(window.location.pathname, window.location.hash));
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
@@ -202,6 +205,12 @@ export default function App() {
       window.removeEventListener('hashchange', handleLocationChange);
     };
   }, [allCatalogProducts]);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [activePage, inspectedProduct?.id]);
 
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
@@ -223,7 +232,7 @@ export default function App() {
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState(null, '', targetPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleInspectProduct = (product: MatchaProduct, sourcePage: PageRoute = activePage) => {
@@ -233,7 +242,7 @@ export default function App() {
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState(null, '', targetPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleAddToCart = (product: MatchaProduct, quantity = 1) => {

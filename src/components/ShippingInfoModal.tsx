@@ -48,7 +48,7 @@ export function ShippingInfoModal({ isOpen, onClose }: ShippingInfoModalProps) {
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#72766E] leading-relaxed">
               Every 150g pouch is stored in climate-controlled freshness for delivery across Lagos
-              and nationwide in Nigeria. Lagos orders placed before 3:00 PM arrive the same day.
+              and nationwide in Nigeria.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ export function ShippingInfoModal({ isOpen, onClose }: ShippingInfoModalProps) {
             </div>
             <div className="grid grid-cols-3 px-4 py-3 items-center">
               <span className="font-medium">Everywhere in Lagos</span>
-              <span className="text-[#72766E]">Same day (before 3 PM)</span>
+              <span className="text-[#72766E]">Same day</span>
               <span className="text-right tabular-nums">₦5,000</span>
             </div>
             <div className="grid grid-cols-3 px-4 py-3 items-center">

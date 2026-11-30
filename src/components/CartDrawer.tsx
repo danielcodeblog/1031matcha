@@ -385,27 +385,27 @@ export function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="1031matcha Shopping Bag and Paystack Checkout"
-        className="relative z-10 w-full max-w-lg bg-white text-[#2A2D28] h-full flex flex-col shadow-2xl"
+        className="relative z-10 w-full max-w-lg bg-white text-[#2A2D28] h-[100dvh] flex flex-col shadow-2xl"
       >
         {/* Top Drawer Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black/10">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-black/10 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             {step === 'shipping' ? (
               <button
                 type="button"
                 disabled={paymentStage !== null}
                 onClick={() => setStep('bag')}
                 aria-label="Back to shopping bag"
-                className="w-8 h-8 hover:bg-black/5 flex items-center justify-center cursor-pointer disabled:opacity-40"
+                className="w-9 h-9 sm:w-8 sm:h-8 hover:bg-black/5 flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
             ) : (
-              <ShoppingBag className="w-5 h-5 text-[#72B628]" />
+              <ShoppingBag className="w-5 h-5 text-[#72B628] shrink-0" />
             )}
-            <h2 className="text-sm font-semibold tracking-[0.14em] uppercase">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-[0.12em] sm:tracking-[0.14em] uppercase truncate">
               {step === 'bag' && 'Your 1031matcha Bag'}
-              {step === 'shipping' && 'Shipping & Paystack Checkout'}
+              {step === 'shipping' && 'Shipping & Paystack'}
               {step === 'confirmed' && 'Order Confirmed'}
             </h2>
           </div>
@@ -414,14 +414,14 @@ export function CartDrawer({
             type="button"
             onClick={handleClose}
             aria-label="Close bag"
-            className="w-9 h-9 rounded-full hover:bg-black/5 flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-black/5 flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 sm:py-5">
           {paymentStage === 'verifying' && step !== 'confirmed' ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
               <Loader2 className="w-9 h-9 text-[#72B628] animate-spin" />
@@ -446,32 +446,34 @@ export function CartDrawer({
                 </p>
               </div>
 
-              <div className="bg-[#F7F7F7] p-4 space-y-2.5 text-xs">
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#72766E]">Recipient</span>
-                  <span className="font-medium text-right">{confirmedOrder.customerName}</span>
+              <div className="bg-[#F7F7F7] p-3.5 sm:p-4 space-y-2.5 text-xs">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#72766E] shrink-0">Recipient</span>
+                  <span className="font-medium text-right break-words min-w-0">
+                    {confirmedOrder.customerName}
+                  </span>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#72766E]">Destination</span>
-                  <span className="font-medium text-right max-w-[240px]">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#72766E] shrink-0">Destination</span>
+                  <span className="font-medium text-right max-w-[220px] sm:max-w-[240px] break-words min-w-0">
                     {confirmedOrder.addressSummary}
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#72766E]">Delivery</span>
-                  <span className="font-medium text-right">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#72766E] shrink-0">Delivery</span>
+                  <span className="font-medium text-right min-w-0">
                     {confirmedOrder.shippingLabel} ({confirmedOrder.estimatedArrival})
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#72766E]">Payment</span>
-                  <span className="font-medium text-right">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#72766E] shrink-0">Payment</span>
+                  <span className="font-medium text-right min-w-0">
                     Paystack ({formatChannel(confirmedOrder.channel)} Paid)
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#72766E]">Paystack Reference</span>
-                  <span className="font-mono text-[11px] text-right">
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#72766E] shrink-0">Paystack Ref</span>
+                  <span className="font-mono text-[11px] text-right break-all min-w-0">
                     {confirmedOrder.paymentReference}
                   </span>
                 </div>
@@ -537,9 +539,9 @@ export function CartDrawer({
                 {items.map(({ product, quantity }) => (
                   <li
                     key={product.id}
-                    className="flex items-center gap-4 pb-4 border-b border-black/8"
+                    className="flex items-start sm:items-center gap-3 sm:gap-4 pb-4 border-b border-black/8"
                   >
-                    <div className="w-20 h-20 bg-[#F7F7F7] p-2 shrink-0 flex items-center justify-center">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#F7F7F7] p-1.5 sm:p-2 shrink-0 flex items-center justify-center">
                       <ResilientImage
                         src={product.image}
                         alt={product.name}
@@ -548,20 +550,33 @@ export function CartDrawer({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-xs font-semibold text-[#2A2D28] truncate">
-                        {product.name}
-                      </h3>
-                      <p className="text-[11px] text-[#72766E] mt-0.5">{product.weight}</p>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="text-sm sm:text-xs font-semibold text-[#2A2D28] leading-snug line-clamp-2 sm:truncate">
+                            {product.name}
+                          </h3>
+                          <p className="text-[11px] text-[#72766E] mt-0.5">{product.weight}</p>
+                        </div>
 
-                      <div className="mt-2.5 flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onRemoveItem(product.id)}
+                          aria-label={`Remove ${product.name}`}
+                          className="p-1.5 -mr-1 text-[#72766E] hover:text-red-700 cursor-pointer shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between gap-2">
                         <div className="inline-flex items-center border border-black/15">
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(product.id, -1)}
                             aria-label={`Decrease quantity of ${product.name}`}
-                            className="w-7 h-7 hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 sm:w-7 sm:h-7 hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                           </button>
                           <span className="text-xs font-medium tabular-nums px-2.5">
                             {quantity}
@@ -570,26 +585,17 @@ export function CartDrawer({
                             type="button"
                             onClick={() => onUpdateQuantity(product.id, 1)}
                             aria-label={`Increase quantity of ${product.name}`}
-                            className="w-7 h-7 hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 sm:w-7 sm:h-7 hover:bg-[#F7F7F7] flex items-center justify-center cursor-pointer"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                           </button>
                         </div>
 
-                        <span className="text-xs font-semibold text-[#2A2D28] tabular-nums">
+                        <span className="text-sm sm:text-xs font-semibold text-[#2A2D28] tabular-nums">
                           {formatNaira(product.price * quantity)}
                         </span>
                       </div>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onRemoveItem(product.id)}
-                      aria-label={`Remove ${product.name}`}
-                      className="p-1.5 text-[#72766E] hover:text-red-700 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </li>
                 ))}
               </ul>
@@ -629,17 +635,17 @@ export function CartDrawer({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full border border-black/15 px-3 py-2.5 text-xs focus:outline-none focus:border-[#72B628]"
+                  className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs rounded-[2px] focus:outline-none focus:border-[#72B628]"
                 />
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2.5">
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email *"
-                    className="w-full border border-black/15 px-3 py-2.5 text-xs focus:outline-none focus:border-[#72B628]"
+                    className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs rounded-[2px] focus:outline-none focus:border-[#72B628]"
                   />
                   <input
                     type="tel"
@@ -647,11 +653,11 @@ export function CartDrawer({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Phone Number *"
-                    className="w-full border border-black/15 px-3 py-2.5 text-xs focus:outline-none focus:border-[#72B628]"
+                    className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs rounded-[2px] focus:outline-none focus:border-[#72B628]"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2.5">
                   <div className="space-y-1">
                     <label
                       htmlFor="nigeria-state-select"
@@ -664,7 +670,7 @@ export function CartDrawer({
                       value={selectedState}
                       onChange={(e) => setSelectedState(e.target.value)}
                       required
-                      className="w-full border border-black/15 px-3 py-2.5 text-xs bg-white focus:outline-none focus:border-[#72B628] cursor-pointer"
+                      className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs bg-white rounded-[2px] focus:outline-none focus:border-[#72B628] cursor-pointer"
                     >
                       <option value="" disabled>
                         Select State *
@@ -691,7 +697,7 @@ export function CartDrawer({
                       value={cityArea}
                       onChange={(e) => setCityArea(e.target.value)}
                       placeholder={isLagos ? 'e.g. Lekki, Ikeja, Yaba' : 'e.g. Wuse, Bodija, GRA'}
-                      className="w-full border border-black/15 px-3 py-2.5 text-xs focus:outline-none focus:border-[#72B628]"
+                      className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs rounded-[2px] focus:outline-none focus:border-[#72B628]"
                     />
                   </div>
                 </div>
@@ -702,7 +708,7 @@ export function CartDrawer({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Street Address & Nearest Landmark *"
-                  className="w-full border border-black/15 px-3 py-2.5 text-xs focus:outline-none focus:border-[#72B628]"
+                  className="w-full border border-black/15 px-3.5 sm:px-3 py-3 sm:py-2.5 text-base sm:text-xs rounded-[2px] focus:outline-none focus:border-[#72B628]"
                 />
               </div>
 
@@ -711,15 +717,15 @@ export function CartDrawer({
                 <h3 className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#2A2D28]">
                   2. Delivery Rate
                 </h3>
-                <div className="flex items-center justify-between p-3.5 border border-[#72B628] bg-[#72B628]/5 text-xs">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-3 p-3.5 border border-[#72B628] bg-[#72B628]/5 text-xs">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <Truck className="w-4 h-4 text-[#72B628] shrink-0" />
-                    <div>
-                      <div className="font-semibold text-[#2A2D28]">{shippingLabel}</div>
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[#2A2D28] leading-snug">{shippingLabel}</div>
                       <div className="text-[11px] text-[#72766E] mt-0.5">{estimatedArrival}</div>
                     </div>
                   </div>
-                  <span className="text-sm font-semibold text-[#2A2D28] tabular-nums">
+                  <span className="text-sm font-semibold text-[#2A2D28] tabular-nums shrink-0">
                     {formatNaira(shippingCost)}
                   </span>
                 </div>
@@ -731,11 +737,11 @@ export function CartDrawer({
                   3. Payment
                 </h3>
                 <div className="flex items-center justify-between p-3.5 border border-black/12 bg-[#F7F7F7] text-xs">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <CreditCard className="w-4 h-4 text-[#72B628] shrink-0" />
-                    <div>
+                    <div className="min-w-0">
                       <div className="font-medium text-[#2A2D28]">Paystack Checkout</div>
-                      <div className="text-[11px] text-[#72766E] mt-0.5">
+                      <div className="text-[11px] text-[#72766E] mt-0.5 leading-snug">
                         Secured by Paystack · Card, Bank Transfer &amp; USSD
                       </div>
                     </div>
@@ -750,7 +756,7 @@ export function CartDrawer({
 
         {/* Bottom Totals & Action Footer */}
         {items.length > 0 && step !== 'confirmed' && (
-          <div className="px-6 py-4 bg-[#F7F7F7] border-t border-black/10 space-y-3">
+          <div className="px-4 sm:px-6 pt-3.5 sm:pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#F7F7F7] border-t border-black/10 space-y-3 shrink-0">
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-[#72766E]">
                 <span>Subtotal</span>

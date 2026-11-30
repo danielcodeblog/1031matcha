@@ -253,7 +253,7 @@ export function CartDrawer({
   const shippingLabel = isLagos
     ? 'Lagos Delivery (Everywhere in Lagos)'
     : `${selectedState} Delivery (Outside Lagos)`;
-  const estimatedArrival = isLagos ? 'Same day before 3:00 PM' : '1 to 2 business days';
+  const estimatedArrival = isLagos ? 'Same day ' : '1 to 2 business days';
   const grandTotal = subtotal + shippingCost;
 
   const handlePayWithPaystack = async (e: FormEvent) => {

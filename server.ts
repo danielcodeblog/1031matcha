@@ -55,7 +55,11 @@ async function startServer() {
     });
 
     app.use(async (req: Request, res: Response, next: NextFunction) => {
-      if (req.path.startsWith('/api/')) {
+      if (
+        req.path.startsWith('/api/') ||
+        req.path === '/sitemap.xml' ||
+        req.path === '/robots.txt'
+      ) {
         return next();
       }
       try {

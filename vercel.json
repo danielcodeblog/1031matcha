@@ -1,6 +1,8 @@
 {
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api?__vercel_path=sitemap.xml" },
+    { "source": "/robots.txt", "destination": "/api?__vercel_path=robots.txt" },
     { "source": "/api/(.*)", "destination": "/api?__vercel_path=$1" },
-    { "source": "/((?!api).*)", "destination": "/index.html" }
+    { "source": "/((?!api|sitemap\\.xml|robots\\.txt).*)", "destination": "/index.html" }
   ]
 }
